@@ -8,17 +8,17 @@ ROS 2 action servers are exposed as lab workflows. `Ros2Workflows` implements `W
 
 ```mermaid
 flowchart TD
-  lab[LabService] --> ros[Ros2Workflows]
-  ros --> graph[Ros2Graph]
-  graph --> mem[MemoryRos2]
-  ros --> listCall[list_workflows]
-  ros --> startCall[start]
-  ros --> statusCall[status]
+  lab["LabService"] --> ros["Ros2Workflows"]
+  ros --> graph["Ros2Graph"]
+  graph --> mem["MemoryRos2"]
+  ros --> listCall["list_workflows"]
+  ros --> startCall["start"]
+  ros --> statusCall["status"]
   listCall --> wfId["Action name becomes the workflow id"]
-  startCall --> sendGoal[send_goal]
+  startCall --> sendGoal["send_goal"]
   sendGoal --> runId["Run id is ros2- plus the goal id"]
   statusCall --> loadGoal["Goal id without the ros2- prefix"]
-  loadGoal --> runState[RunState]
+  loadGoal --> runState["RunState"]
 ```
 
 ## What this crate implements
@@ -27,7 +27,7 @@ flowchart TD
 
 `Ros2Workflows::list_workflows` sorts advertised actions by name. A workflow id is the action name with leading and trailing `/` removed, `/` replaced by `:`, and spaces replaced by `_`. The workflow name is the original action name. The description and `semantic_id` are the action type name. `asset_id` is absent.
 
-`start` turns the workflow id back into `/segment/segment` and calls `Ros2Graph::send_goal` with the JSON object. `MemoryRos2::send_goal` ignores that object, requires the action to be advertised, and stores a goal `goal-{n}` in `Ros2GoalStatus::Accepted`. The lab run id is `ros2-{goal id}`. Goal status maps as follows: `Accepted` to `Submitted`, `Executing` and `Canceling` to `Working`, `Succeeded` to `Completed`, `Aborted` to `Failed`, and `Canceled` to `Canceled`.
+`start` turns the workflow id back into `/segment/segment` and calls `Ros2Graph::send_goal` with the JSON object. `MemoryRos2::send_goal` ignores that object, requires the action to be advertised, and stores a goal `goal-{#123;n}#125;` in `Ros2GoalStatus::Accepted`. The lab run id is `ros2-{#123;goal id}#125;`. Goal status maps as follows: `Accepted` to `Submitted`, `Executing` and `Canceling` to `Working`, `Succeeded` to `Completed`, `Aborted` to `Failed`, and `Canceled` to `Canceled`.
 
 `status` strips a `ros2-` prefix, loads the goal, and returns a run whose `input` is an empty JSON object. `MemoryRos2::set_status` is how a caller records a later goal state and optional message.
 
@@ -44,7 +44,7 @@ Pass `Ros2Workflows` to `LabService::new` as the workflow provider.
 
 ## Related
 
-- [Lab SDK overview](Home)
-- [A2A](A2A)
-- [MCP](MCP)
+- [[Home|Lab SDK overview]]
+- [[A2A]]
+- [[MCP]]
 - [Lab SDK architecture](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/architecture/doc-1%20-%20Lab-SDK-architecture.md)

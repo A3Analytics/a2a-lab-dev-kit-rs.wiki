@@ -8,30 +8,30 @@ An agent call enters through A2A or MCP. `LabService` fans out to the three prov
 
 ```mermaid
 flowchart TD
-  agent[Agent] --> a2a[A2aServer]
-  agent --> mcp[McpServer]
-  a2a --> lab[LabService]
+  agent["Agent"] --> a2a["A2aServer"]
+  agent --> mcp["McpServer"]
+  a2a --> lab["LabService"]
   mcp --> lab
-  lab --> logs[LogProvider]
-  lab --> metrics[MetricProvider]
-  lab --> workflows[WorkflowProvider]
-  logs --> memLogs[MemoryLogs]
-  logs --> indLogs[IndustrialLogs]
-  metrics --> memMetrics[MemoryMetrics]
-  metrics --> indMetrics[IndustrialMetrics]
-  workflows --> memWf[MemoryWorkflows]
-  workflows --> indWf[IndustrialWorkflows]
-  workflows --> ros[Ros2Workflows]
-  indLogs --> catalog[AssetCatalogProvider]
+  lab --> logs["LogProvider"]
+  lab --> metrics["MetricProvider"]
+  lab --> workflows["WorkflowProvider"]
+  logs --> memLogs["MemoryLogs"]
+  logs --> indLogs["IndustrialLogs"]
+  metrics --> memMetrics["MemoryMetrics"]
+  metrics --> indMetrics["IndustrialMetrics"]
+  workflows --> memWf["MemoryWorkflows"]
+  workflows --> indWf["IndustrialWorkflows"]
+  workflows --> ros["Ros2Workflows"]
+  indLogs --> catalog["AssetCatalogProvider"]
   indMetrics --> catalog
   indWf --> catalog
-  indLogs --> live[LiveSource]
+  indLogs --> live["LiveSource"]
   indMetrics --> live
   indWf --> live
-  catalog --> aasClient[AasClient]
-  catalog --> memCat[MemoryCatalog]
-  live --> scripted[ScriptedLive]
-  ros --> graph[Ros2Graph]
+  catalog --> aasClient["AasClient"]
+  catalog --> memCat["MemoryCatalog"]
+  live --> scripted["ScriptedLive"]
+  ros --> graph["Ros2Graph"]
 ```
 
 ## What this crate implements
@@ -58,24 +58,24 @@ In-memory providers are `MemoryLogs`, `MemoryMetrics`, `MemoryWorkflows`, and `M
 
 Protocol and equipment pages:
 
-- [A2A](A2A)
-- [MCP](MCP)
-- [Asset Administration Shell](AAS)
-- [OPC UA](OPC-UA)
-- [SiLA 2](SiLA-2)
-- [ROS 2](ROS-2)
+- [[A2A]]
+- [[MCP]]
+- [[AAS|Asset Administration Shell]]
+- [[OPC-UA|OPC UA]]
+- [[SiLA-2|SiLA 2]]
+- [[ROS-2|ROS 2]]
 
 The repository [README](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/README.md) shows `LabService` with the memory providers, `A2aServer::listen`, and `McpServer::serve_http`.
 
 ## Related
 
 - [README](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/README.md)
-- [A2A](A2A)
-- [MCP](MCP)
-- [Asset Administration Shell](AAS)
-- [OPC UA](OPC-UA)
-- [SiLA 2](SiLA-2)
-- [ROS 2](ROS-2)
+- [[A2A]]
+- [[MCP]]
+- [[AAS|Asset Administration Shell]]
+- [[OPC-UA|OPC UA]]
+- [[SiLA-2|SiLA 2]]
+- [[ROS-2|ROS 2]]
 - [Lab SDK architecture](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/architecture/doc-1%20-%20Lab-SDK-architecture.md)
 - [A2A and MCP protocols](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/protocol/doc-2%20-%20A2A-and-MCP-protocols.md)
 - [Industrial equipment connectors](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/industrial/doc-3%20-%20Industrial-equipment-connectors.md)

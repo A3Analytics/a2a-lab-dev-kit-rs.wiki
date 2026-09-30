@@ -8,9 +8,9 @@ The first catalog read fills the cache from `description`, `shells`, and binding
 
 ```mermaid
 sequenceDiagram
-  participant Ind as Industrial provider
+  participant Ind as IndustrialProvider
   participant Cat as AasClient
-  participant Repo as AAS repository
+  participant Repo as AasRepository
   Ind->>Cat: list_bindings
   Cat->>Repo: GET description
   Cat->>Repo: GET shells
@@ -22,7 +22,7 @@ sequenceDiagram
 
 The `aas` feature is on by default and compiles `a2a_lab_sdk::aas`. `AasClient::new` takes a base URL and an `AccessTokenSource`. `StaticToken::new(None)` sends no `Authorization` header. A token is sent as a bearer credential.
 
-`list_assets` loads the catalog once and caches it. The client `GET`s `description`, then `shells`, then `submodels/{id}` for each submodel key. The submodel path segment is unpadded base64url of the identifier. `description.profiles` must contain a string that includes both `3.2` and `AssetAdministrationShellRepositoryServiceSpecification`. Shells are the `result` array. Each asset key is the shell `id`; `assetInformation.globalAssetId` is optional.
+`list_assets` loads the catalog once and caches it. The client `GET`s `description`, then `shells`, then `submodels/{#123;id}#125;` for each submodel key. The submodel path segment is unpadded base64url of the identifier. `description.profiles` must contain a string that includes both `3.2` and `AssetAdministrationShellRepositoryServiceSpecification`. Shells are the `result` array. Each asset key is the shell `id`; `assetInformation.globalAssetId` is optional.
 
 Binding submodels are those whose `semanticId` key value is `https://a2a-lab.example/LabBindings/1/0`. Each submodel element supplies `labId`, `role` (`log_source`, `metric`, or `workflow`), and `protocol` (`opc_ua` or `sila2`), plus the fields required by `Endpoint::OpcUa` or `Endpoint::Sila2`. The binding semantic id is an IRI taken from the element, or the binding semantic when the element has none. `list_bindings` pages every binding. `get_asset` looks up the cached shell id.
 
@@ -41,7 +41,7 @@ With the `aas` feature:
 
 ## Related
 
-- [Lab SDK overview](Home)
-- [OPC UA](OPC-UA)
-- [SiLA 2](SiLA-2)
+- [[Home|Lab SDK overview]]
+- [[OPC-UA|OPC UA]]
+- [[SiLA-2|SiLA 2]]
 - [Industrial equipment connectors](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/industrial/doc-3%20-%20Industrial-equipment-connectors.md)

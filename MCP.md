@@ -9,7 +9,7 @@ Both transports hit the same seven tools. Each tool calls `LabService.execute` a
 ```mermaid
 flowchart LR
   client["MCP client"] --> stdio["serve_stdio JSON-RPC"]
-  client --> http["serve_http at /mcp"]
+  client --> http["serve_http at mcp"]
   stdio --> tools["Seven McpServer tools"]
   http --> tools
   tools --> lab["LabService.execute"]
@@ -32,7 +32,7 @@ The tools are `list_log_sources`, `query_logs`, `list_metrics`, `query_metric`, 
 
 ## Related
 
-- [Lab SDK overview](Home)
-- [A2A](A2A)
+- [[Home|Lab SDK overview]]
+- [[A2A]]
 - [Lab SDK architecture](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/architecture/doc-1%20-%20Lab-SDK-architecture.md)
 - [A2A and MCP protocols](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/protocol/doc-2%20-%20A2A-and-MCP-protocols.md)

@@ -8,15 +8,15 @@ A message data part is a `LabCommand`. A started workflow keeps the run id as th
 
 ```mermaid
 flowchart TD
-  card["GET /.well-known/agent-card.json"] --> send["POST /message:send"]
+  card["GET agent-card.json"] --> send["POST message send"]
   send --> command["LabCommand data part"]
   command --> exec["LabService.execute"]
-  exec --> kind{command}
+  exec --> kind["LabCommand"]
   kind -->|start_workflow| runTask["Task id is the run id"]
   kind -->|other six| doneTask["Task id is task-n"]
-  runTask --> reload["GET /tasks/id reloads the run"]
+  runTask --> reload["GET tasks id reloads the run"]
   reload --> mapped["RunState maps onto TaskState"]
-  runTask --> sse["GET /tasks/id/subscribe"]
+  runTask --> sse["GET tasks id subscribe"]
   doneTask --> sse
   sse --> events["SSE task, statusUpdate, artifactUpdate"]
 ```
@@ -29,11 +29,11 @@ The adapter lives in `src/a2a` and uses Axum and reqwest. `A2A_PROTOCOL_VERSION`
 
 `POST /message:send` and `POST /message/send` accept a message whose data part deserializes as `LabCommand`. A present `mediaType` must equal `LAB_MEDIA_TYPE`. A success body is a task: `id`, `contextId`, `status.state`, and one artifact data part of type `LabResult`. Protocol state names are `TASK_STATE_SUBMITTED`, `TASK_STATE_WORKING`, `TASK_STATE_COMPLETED`, `TASK_STATE_FAILED`, and `TASK_STATE_CANCELED`.
 
-A started workflow stores the run id as the task id. `GET /tasks/{id}` reloads that run from the workflow provider and maps `RunState` onto `TaskState`. Other commands allocate `task-{n}` and finish in `TASK_STATE_COMPLETED`.
+A started workflow stores the run id as the task id. `GET /tasks/{#123;id}#125;` reloads that run from the workflow provider and maps `RunState` onto `TaskState`. Other commands allocate `task-{#123;n}#125;` and finish in `TASK_STATE_COMPLETED`.
 
-`GET /tasks/{id}/subscribe` emits SSE events named `task`, `statusUpdate`, and `artifactUpdate`. Query-log and query-metric pages become one artifact chunk per item. Later chunks set `append`; the last chunk sets `lastChunk`. Other results are a single chunk. `statusUpdate` sets `final` when the task state is terminal.
+`GET /tasks/{#123;id}#125;/subscribe` emits SSE events named `task`, `statusUpdate`, and `artifactUpdate`. Query-log and query-metric pages become one artifact chunk per item. Later chunks set `append`; the last chunk sets `lastChunk`. Other results are a single chunk. `statusUpdate` sets `final` when the task state is terminal.
 
-Failures return `{ "code", "message" }`. `invalid` and `protocol` are HTTP 400, `not_found` is 404, `unavailable` is 503, and `transport` is 502.
+Failures return `{#123; "code", "message" }#125;`. `invalid` and `protocol` are HTTP 400, `not_found` is 404, `unavailable` is 503, and `transport` is 502.
 
 With no listener, `A2aServer::listen` binds `127.0.0.1:31000`.
 
@@ -49,7 +49,7 @@ Re-exported from the crate root:
 
 ## Related
 
-- [Lab SDK overview](Home)
-- [MCP](MCP)
+- [[Home|Lab SDK overview]]
+- [[MCP]]
 - [Lab SDK architecture](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/architecture/doc-1%20-%20Lab-SDK-architecture.md)
 - [A2A and MCP protocols](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/protocol/doc-2%20-%20A2A-and-MCP-protocols.md)

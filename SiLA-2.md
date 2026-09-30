@@ -10,9 +10,9 @@ Workflow bindings start through `LiveSource`. `sila::start_workflow` is a separa
 flowchart TD
   binding["Binding role workflow"] --> ind["IndustrialWorkflows.start"]
   ind --> live["LiveSource.start"]
-  live --> scripted[ScriptedLive]
+  live --> scripted["ScriptedLive"]
   helper["sila.start_workflow"] --> rpc["LabAutomation.StartWorkflow"]
-  rpc --> info[StartWorkflowInfo]
+  rpc --> info["StartWorkflowInfo"]
   info --> state["execution_state to RunState"]
 ```
 
@@ -34,7 +34,7 @@ With the `sila2` feature, use `sila::MAX_CHUNK`, `sila::SilaEndpoint`, `sila::ex
 
 ## Related
 
-- [Lab SDK overview](Home)
-- [Asset Administration Shell](AAS)
-- [OPC UA](OPC-UA)
+- [[Home|Lab SDK overview]]
+- [[AAS|Asset Administration Shell]]
+- [[OPC-UA|OPC UA]]
 - [Industrial equipment connectors](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/industrial/doc-3%20-%20Industrial-equipment-connectors.md)
