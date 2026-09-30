@@ -2,29 +2,19 @@
 
 ## Role in this SDK
 
-The Asset Administration Shell HTTP repository is the outbound asset catalog. `AasClient` implements `AssetCatalogProvider`. Industrial log, metric, and workflow providers read bindings from that catalog. AAS is not one of the seven agent-facing operations.
+The Asset Administration Shell HTTP repository is the outbound asset catalog. `AasClient` implements `AssetCatalogProvider`. Industrial log, metric, and task providers read bindings from that catalog. AAS is not one of the seven agent-facing operations.
 
 The first catalog read fills the cache from `description`, `shells`, and binding submodels. Later calls reuse that cache.
 
-```mermaid
-sequenceDiagram
-  participant Ind as IndustrialProvider
-  participant Cat as AasClient
-  participant Repo as AasRepository
-  Ind->>Cat: list_bindings
-  Cat->>Repo: GET description
-  Cat->>Repo: GET shells
-  Cat->>Repo: GET submodels by base64url id
-  Cat-->>Ind: Bindings with Endpoint
-```
+![Asset Administration Shell](https://mermaid.ink/svg/c2VxdWVuY2VEaWFncmFtCiAgcGFydGljaXBhbnQgSW5kIGFzIEluZHVzdHJpYWxQcm92aWRlcgogIHBhcnRpY2lwYW50IENhdCBhcyBBYXNDbGllbnQKICBwYXJ0aWNpcGFudCBSZXBvIGFzIEFhc1JlcG9zaXRvcnkKICBJbmQtPj5DYXQ6IGxpc3RfYmluZGluZ3MKICBDYXQtPj5SZXBvOiBHRVQgZGVzY3JpcHRpb24KICBDYXQtPj5SZXBvOiBHRVQgc2hlbGxzCiAgQ2F0LT4%2BUmVwbzogR0VUIHN1Ym1vZGVscyBieSBiYXNlNjR1cmwgaWQKICBDYXQtLT4%2BSW5kOiBCaW5kaW5ncyB3aXRoIEVuZHBvaW50Cg%3D%3D)
 
 ## What this crate implements
 
 The `aas` feature is on by default and compiles `a2a_lab_sdk::aas`. `AasClient::new` takes a base URL and an `AccessTokenSource`. `StaticToken::new(None)` sends no `Authorization` header. A token is sent as a bearer credential.
 
-`list_assets` loads the catalog once and caches it. The client `GET`s `description`, then `shells`, then `submodels/{#123;id}#125;` for each submodel key. The submodel path segment is unpadded base64url of the identifier. `description.profiles` must contain a string that includes both `3.2` and `AssetAdministrationShellRepositoryServiceSpecification`. Shells are the `result` array. Each asset key is the shell `id`; `assetInformation.globalAssetId` is optional.
+`list_assets` loads the catalog once and caches it. The client `GET`s `description`, then `shells`, then `submodels/{id}` for each submodel key. The submodel path segment is unpadded base64url of the identifier. `description.profiles` must contain a string that includes both `3.2` and `AssetAdministrationShellRepositoryServiceSpecification`. Shells are the `result` array. Each asset key is the shell `id`; `assetInformation.globalAssetId` is optional.
 
-Binding submodels are those whose `semanticId` key value is `https://a2a-lab.example/LabBindings/1/0`. Each submodel element supplies `labId`, `role` (`log_source`, `metric`, or `workflow`), and `protocol` (`opc_ua` or `sila2`), plus the fields required by `Endpoint::OpcUa` or `Endpoint::Sila2`. The binding semantic id is an IRI taken from the element, or the binding semantic when the element has none. `list_bindings` pages every binding. `get_asset` looks up the cached shell id.
+Binding submodels are those whose `semanticId` key value is `https://a2a-lab.example/LabBindings/1/0`. Each submodel element supplies `labId`, `role` (`log_source`, `metric`, or `task`), and `protocol` (`opc_ua` or `sila2`), plus the fields required by `Endpoint::OpcUa` or `Endpoint::Sila2`. The binding semantic id is an IRI taken from the element, or the binding semantic when the element has none. `list_bindings` pages every binding. `get_asset` looks up the cached shell id.
 
 HTTP 401 and 403 are `protocol` errors. HTTP 404 is `not_found`. Any other non-success status is `unavailable`.
 
@@ -41,7 +31,7 @@ With the `aas` feature:
 
 ## Related
 
-- [[Home|Lab SDK overview]]
-- [[OPC-UA|OPC UA]]
-- [[SiLA-2|SiLA 2]]
+- [Lab SDK overview](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/Home)
+- [OPC UA](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/OPC-UA)
+- [SiLA 2](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/SiLA-2)
 - [Industrial equipment connectors](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/industrial/doc-3%20-%20Industrial-equipment-connectors.md)
