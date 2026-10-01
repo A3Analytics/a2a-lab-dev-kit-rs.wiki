@@ -1,6 +1,6 @@
 # ROS 2
 
-## Role in this SDK
+## Role in this dev kit
 
 ROS 2 action servers are exposed as lab tasks. `Ros2Tasks` implements `TaskProvider`. It does not implement `LogProvider` or `MetricProvider`, and it is not an A2A or MCP adapter.
 
@@ -31,7 +31,7 @@ Pass `Ros2Tasks` to `LabService::new` as the task provider.
 
 ## Related
 
-- [Lab SDK overview](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/Home)
-- [A2A](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/A2A)
-- [MCP](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/MCP)
-- [Lab SDK architecture](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/architecture/doc-1%20-%20Lab-SDK-architecture.md)
+- [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
+- [A2A](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/A2A)
+- [MCP](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/MCP)
+- [Lab dev kit architecture](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/backlog/docs/technical/architecture/doc-1%20-%20Lab-dev-kit-architecture.md)

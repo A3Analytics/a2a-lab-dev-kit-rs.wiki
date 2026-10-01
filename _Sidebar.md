@@ -1,4 +1,4 @@
-* [[Home|Lab SDK overview]]
+* [[Home|Lab dev kit overview]]
 * [[A2A|A2A]]
 * [[MCP|MCP]]
 * [[AAS|Asset Administration Shell]]

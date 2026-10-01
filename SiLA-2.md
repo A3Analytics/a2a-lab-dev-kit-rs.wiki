@@ -1,6 +1,6 @@
 # SiLA 2
 
-## Role in this SDK
+## Role in this dev kit
 
 SiLA 2 is an outbound helper surface for one checked-in lab service, not an agent-facing protocol. Catalog bindings may store an `Endpoint::Sila2` feature member. `IndustrialTasks` starts commands only through `LiveSource`. Nothing in `src/sila` implements `LiveSource`.
 
@@ -26,7 +26,7 @@ With the `sila2` feature, use `sila::MAX_CHUNK`, `sila::SilaEndpoint`, `sila::ex
 
 ## Related
 
-- [Lab SDK overview](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/Home)
-- [Asset Administration Shell](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/AAS)
-- [OPC UA](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/OPC-UA)
-- [Industrial equipment connectors](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/industrial/doc-3%20-%20Industrial-equipment-connectors.md)
+- [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
+- [Asset Administration Shell](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/AAS)
+- [OPC UA](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/OPC-UA)
+- [Industrial equipment connectors](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/backlog/docs/technical/industrial/doc-3%20-%20Industrial-equipment-connectors.md)

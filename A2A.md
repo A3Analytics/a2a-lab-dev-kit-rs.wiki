@@ -1,6 +1,6 @@
 # A2A
 
-## Role in this SDK
+## Role in this dev kit
 
 A2A is one of the two agent-facing protocols. `A2aServer` and `A2aClient` speak A2A 1.0 HTTP+JSON through the official `a2a-lf`, `a2a-server-lf`, and `a2a-client-lf` crates. The default agent runs lab commands by calling the MCP tools on `http://127.0.0.1:31001/mcp` (`McpLab`). `A2aServer::new` still accepts any `LabApi`, including `LabService` for tests.
 
@@ -38,7 +38,7 @@ Re-exported from the crate root:
 
 ## Related
 
-- [Lab SDK overview](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/Home)
-- [MCP](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/MCP)
-- [Lab SDK architecture](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/architecture/doc-1%20-%20Lab-SDK-architecture.md)
-- [A2A and MCP protocols](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/protocol/doc-2%20-%20A2A-and-MCP-protocols.md)
+- [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
+- [MCP](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/MCP)
+- [Lab dev kit architecture](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/backlog/docs/technical/architecture/doc-1%20-%20Lab-dev-kit-architecture.md)
+- [A2A and MCP protocols](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/backlog/docs/technical/protocol/doc-2%20-%20A2A-and-MCP-protocols.md)

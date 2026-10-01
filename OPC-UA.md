@@ -1,6 +1,6 @@
 # OPC UA
 
-## Role in this SDK
+## Role in this dev kit
 
 OPC UA is an outbound history client, not an agent-facing protocol. Catalog bindings may point a lab token at an `Endpoint::OpcUa` node. `IndustrialLogs`, `IndustrialMetrics`, and `IndustrialTasks` read history only through `LiveSource`. `OpcUaClient` is not a `LiveSource`.
 
@@ -10,7 +10,7 @@ Catalog bindings feed `LiveSource`. `ScriptedLive` is the implementation in this
 
 ## What this crate implements
 
-The `opcua` feature is on by default and compiles `a2a_lab_sdk::opcua` against `async-opcua-client` 0.19. The public surface is `OpcUaClient`, `OpcUaClient::read_history`, `namespace_index`, and `filter_half_open`.
+The `opcua` feature is on by default and compiles `a2a_lab_dev_kit::opcua` against `async-opcua-client` 0.19. The public surface is `OpcUaClient`, `OpcUaClient::read_history`, `namespace_index`, and `filter_half_open`.
 
 `OpcUaClient::new` stores a PKI directory, username, and password. `read_history` requires an OPC UA endpoint. It rejects a `security_policy` that contains `None`. The session disables automatic server trust (`trust_server_certs(false)`), enables certificate verification (`verify_server_certs(true)`), does not create a sample key pair, and authenticates with a username token. The namespace index comes from the server namespace array for `namespace_uri`. The node id is `ns={index};{node_id}`.
 
@@ -22,7 +22,7 @@ With the `opcua` feature, use `opcua::OpcUaClient::read_history`, `opcua::namesp
 
 ## Related
 
-- [Lab SDK overview](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/Home)
-- [Asset Administration Shell](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/AAS)
-- [SiLA 2](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/SiLA-2)
-- [Industrial equipment connectors](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/industrial/doc-3%20-%20Industrial-equipment-connectors.md)
+- [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
+- [Asset Administration Shell](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/AAS)
+- [SiLA 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/SiLA-2)
+- [Industrial equipment connectors](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/backlog/docs/technical/industrial/doc-3%20-%20Industrial-equipment-connectors.md)

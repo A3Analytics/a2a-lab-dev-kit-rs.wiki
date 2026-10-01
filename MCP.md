@@ -1,6 +1,6 @@
 # MCP
 
-## Role in this SDK
+## Role in this dev kit
 
 MCP is the other agent-facing protocol. `McpServer` registers the seven lab operations as tools on `LabApi`. `A2aServer` in the default serve path calls those tools through `McpLab` at `http://127.0.0.1:31001/mcp`. Tests and the TCK can still inject `LabService` into `A2aServer::new`.
 
@@ -20,11 +20,11 @@ The tools are `list_log_sources`, `query_logs`, `list_metrics`, `query_metric`, 
 
 ## Entry points
 
-`McpServer` is re-exported from the crate root. Construct it with `McpServer::new` and serve with `serve_stdio` or `serve_http`. `McpLab::connect` / `McpLab::connect_default` implement `LabApi` over Streamable HTTP so `A2aServer` can call the same tools. Error payloads include the `SdkError` `code` so A2A keeps `invalid` / `not_found` / `unavailable`.
+`McpServer` is re-exported from the crate root. Construct it with `McpServer::new` and serve with `serve_stdio` or `serve_http`. `McpLab::connect` / `McpLab::connect_default` implement `LabApi` over Streamable HTTP so `A2aServer` can call the same tools. Error payloads include the `A2aLabError` `code` so A2A keeps `invalid` / `not_found` / `unavailable`.
 
 ## Related
 
-- [Lab SDK overview](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/Home)
-- [A2A](https://github.com/A3Analytics/a2a-lab-sdk-rs/wiki/A2A)
-- [Lab SDK architecture](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/architecture/doc-1%20-%20Lab-SDK-architecture.md)
-- [A2A and MCP protocols](https://github.com/A3Analytics/a2a-lab-sdk-rs/blob/main/backlog/docs/technical/protocol/doc-2%20-%20A2A-and-MCP-protocols.md)
+- [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
+- [A2A](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/A2A)
+- [Lab dev kit architecture](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/backlog/docs/technical/architecture/doc-1%20-%20Lab-dev-kit-architecture.md)
+- [A2A and MCP protocols](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/backlog/docs/technical/protocol/doc-2%20-%20A2A-and-MCP-protocols.md)
