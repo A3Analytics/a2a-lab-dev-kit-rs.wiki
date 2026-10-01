@@ -2,11 +2,11 @@
 
 ## Role in this SDK
 
-MCP is the other agent-facing protocol. `McpServer` registers the seven lab operations as tools on the same `LabApi` that `A2aServer` uses.
+MCP is the other agent-facing protocol. `McpServer` registers the seven lab operations as tools on `LabApi`. `A2aServer` in the default serve path calls those tools through `McpLab` at `http://127.0.0.1:31001/mcp`. Tests and the TCK can still inject `LabService` into `A2aServer::new`.
 
 Both transports hit the same seven tools. Each tool calls `LabService.execute` and returns the unwrapped page or `TaskRun`.
 
-![MCP](https://mermaid.ink/svg/Zmxvd2NoYXJ0IExSCiAgY2xpZW50WyJNQ1AgY2xpZW50Il0gLS0%2BIHN0ZGlvWyJzZXJ2ZV9zdGRpbyBKU09OLVJQQyJdCiAgY2xpZW50IC0tPiBodHRwWyJzZXJ2ZV9odHRwIGF0IG1jcCJdCiAgc3RkaW8gLS0%2BIHRvb2xzWyJTZXZlbiBNY3BTZXJ2ZXIgdG9vbHMiXQogIGh0dHAgLS0%2BIHRvb2xzCiAgdG9vbHMgLS0%2BIGxhYlsiTGFiU2VydmljZS5leGVjdXRlIl0KICBsYWIgLS0%2BIGJvZHlbIlBhZ2Ugb3IgVGFza1J1biJdCg%3D%3D)
+![MCP](https://mermaid.ink/svg/Zmxvd2NoYXJ0IExSCiAgYTJhWyJBMmFTZXJ2ZXIiXSAtLT4gbWNwTGFiWyJNY3BMYWIiXQogIG1jcExhYiAtLT4gaHR0cFsic2VydmVfaHR0cCBhdCBtY3AiXQogIGNsaWVudFsiTUNQIGNsaWVudCJdIC0tPiBzdGRpb1sic2VydmVfc3RkaW8gSlNPTi1SUEMiXQogIGNsaWVudCAtLT4gaHR0cAogIHN0ZGlvIC0tPiB0b29sc1siU2V2ZW4gTWNwU2VydmVyIHRvb2xzIl0KICBodHRwIC0tPiB0b29scwogIHRvb2xzIC0tPiBsYWJbIkxhYlNlcnZpY2UuZXhlY3V0ZSJdCiAgbGFiIC0tPiBib2R5WyJQYWdlIG9yIFRhc2tSdW4iXQo%3D)
 
 ## What this crate implements
 
@@ -20,7 +20,7 @@ The tools are `list_log_sources`, `query_logs`, `list_metrics`, `query_metric`, 
 
 ## Entry points
 
-`McpServer` is re-exported from the crate root. Construct it with `McpServer::new` and serve with `serve_stdio` or `serve_http`.
+`McpServer` is re-exported from the crate root. Construct it with `McpServer::new` and serve with `serve_stdio` or `serve_http`. `McpLab::connect` / `McpLab::connect_default` implement `LabApi` over Streamable HTTP so `A2aServer` can call the same tools. Error payloads include the `SdkError` `code` so A2A keeps `invalid` / `not_found` / `unavailable`.
 
 ## Related
 
