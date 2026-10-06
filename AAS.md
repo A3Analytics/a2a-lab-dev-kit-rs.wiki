@@ -76,4 +76,3 @@ With the `aas` feature:
 - [A2A-LAB devkit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
 - [OPC UA](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/OPC-UA)
 - [Standardization in Lab Automation (SiLA) 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/SiLA-2)
-- [Run a scripted industrial lab](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Run-a-scripted-industrial-lab)

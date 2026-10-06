@@ -9,17 +9,19 @@ Tasks follow this path:
 ```mermaid
 flowchart TD
   accTitle: ROS 2 task call path
-  accDescr: LabService connects to Ros2Tasks. Ros2Tasks connects to Ros2Graph. Ros2Graph connects to MemoryRos2.
-  labService["LabService"] --> rosTasks["Ros2Tasks"]
+  accDescr: A2aLabService connects to Ros2Tasks. Ros2Tasks connects to Ros2Graph. Ros2Graph connects to MemoryRos2.
+  labService["A2aLabService"] --> rosTasks["Ros2Tasks"]
   rosTasks --> actionApi["Ros2Graph"]
   actionApi --> memoryRos["MemoryRos2"]
 ```
 
-LabService connects to Ros2Tasks. Ros2Tasks connects to Ros2Graph. Ros2Graph connects to MemoryRos2.
+`A2aLabService` connects to `Ros2Tasks`. `Ros2Tasks` connects to `Ros2Graph`. `Ros2Graph` connects to `MemoryRos2`.
 
 ## What this crate implements
 
-The graph is the in-process `Ros2Graph` trait. `MemoryRos2` is the implementation in this crate. There is no Data Distribution Service (DDS) link and no link to the ROS Client Library (RCL). The crate includes the `ros2` module in every build.
+The graph is the `Ros2Graph` trait. `MemoryRos2` is the in-process graph in this crate. The crate includes the `ros2` module in every build.
+
+`Ros2Tasks` sends goals through a ROS 2 graph over Data Distribution Service (DDS) and the ROS Client Library (RCL). [Upcoming]
 
 Action names become task ids. Goal status maps to `TaskState`. The task name stays the action name. The description and `semantic_id` are the action type name. `asset_id` is absent.
 
@@ -48,11 +50,7 @@ The crate root re-exports these types:
 - `MemoryRos2`, with `new`, `advertise`, and `set_status`
 - `Ros2Action`, `Ros2Goal`, and `Ros2GoalStatus`
 
-Pass `Ros2Tasks` to `LabService::new` as the task provider. `Ros2Tasks::graph` returns the graph so the caller can advertise actions and update goals.
-
-## Future work
-
-A ROS 2 graph backed by DDS or RCL.
+Pass `Ros2Tasks` to `A2aLabService::new` as the task provider. `Ros2Tasks::graph` returns the graph so the caller can advertise actions and update goals.
 
 ## Related
 
