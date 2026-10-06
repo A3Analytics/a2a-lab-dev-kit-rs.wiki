@@ -2,19 +2,19 @@
 
 ## Role in A2A-LAB devkit
 
-Standardization in Lab Automation (SiLA) 2 serves the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives) to SiLA clients. `SilaServer` reads `A2aLabApi` and publishes those operations as a Feature Provider.
+Standardization in Lab Automation (SiLA) 2 is an interface. SiLA clients call `SilaServer`. `SilaServer` calls `A2aLabApi` and serves the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives).
 
 The following diagram shows that path:
 
 ```mermaid
 flowchart LR
-  accTitle: SiLA 2 serves the lab primitives
-  accDescr: A2aLabApi feeds SilaServer. SilaServer serves SiLA clients the log, metric, and task operations.
-  lab["A2aLabApi"] --> sila["SilaServer"]
-  sila --> clients["SiLA clients"]
+  accTitle: SiLA 2 interface
+  accDescr: SiLA clients call SilaServer. SilaServer calls A2aLabApi.
+  clients["SiLA clients"] --> sila["SilaServer"]
+  sila --> api["A2aLabApi"]
 ```
 
-In the preceding diagram, `A2aLabApi` feeds `SilaServer`. `SilaServer` serves SiLA clients.
+In the preceding diagram, SiLA clients call `SilaServer`. `SilaServer` calls `A2aLabApi`.
 
 ## What this crate serves
 
@@ -74,5 +74,6 @@ These types stay in the `sila` module. The [SiLA server example](https://github.
 
 ## Related
 
+- [Interfaces and providers](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Interfaces-and-providers)
 - [A2A-LAB devkit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
 - [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives)

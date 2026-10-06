@@ -1,22 +1,16 @@
 # MCP
 
-This crate serves Model Context Protocol (MCP) tools for one lab.
+Model Context Protocol (MCP) is an interface. `McpServer` registers the seven lab operations as tools on `A2aLabApi`.
 
 ## Role
-
-`McpServer` registers tools on `A2aLabApi`.
 
 The server name is `a2a-lab`.
 
 The instructions are `Lab logs, metrics, and tasks`.
 
-The tools are `list_log_sources`, `query_logs`, `list_metrics`, `query_metric`, `list_tasks`, `start_task`, and `get_task_status`.
+The tools are `list_log_sources`, `query_logs`, `list_metrics`, `query_metric`, `list_tasks`, `start_task`, and `get_task_status`. Those operations are on the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives) page.
 
-What each tool does is on the [A2A-LAB devkit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home).
-
-`McpLab::connect` implements `A2aLabApi` over Streamable HTTP.
-
-Agent2Agent (A2A) uses that client to call the same tools.
+`McpLab::connect` implements `A2aLabApi` over Streamable HTTP. The [A2A](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/A2A) page uses that client in the combined example.
 
 ## Transports
 
@@ -72,6 +66,8 @@ Each error includes the `A2aLabError` code.
 
 ## Related
 
+- [Interfaces and providers](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Interfaces-and-providers)
+- [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives)
 - [A2A](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/A2A)
 - [Serve A2A and MCP](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Serve-A2A-and-MCP)
 - [a2a_and_mcp.rs](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/examples/a2a_and_mcp.rs)

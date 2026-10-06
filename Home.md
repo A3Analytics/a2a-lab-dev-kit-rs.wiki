@@ -1,53 +1,44 @@
 # A2A-LAB devkit overview
 
-A2A-LAB devkit routes agent calls to logs, metrics, and tasks. Those values are the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives). The crate name is `a2a-lab-dev-kit`.
+A2A-LAB devkit routes client calls to lab logs, metrics, and tasks. Those values are the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives). The crate name is `a2a-lab-dev-kit`.
 
-Provider traits are the source of truth. `A2aLabService` runs seven operations.
+## Interfaces and providers
 
-## Standards
-
-The following diagram shows the six standards around `A2aLabService`:
+The following diagram shows the interfaces and providers around `A2aLabService`. [Interfaces and providers](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Interfaces-and-providers) defines those terms.
 
 ```mermaid
 flowchart LR
   accTitle: A2A-LAB devkit
-  accDescr: A2A, MCP, and SiLA 2 call A2aLabService. A2aLabService uses AAS, OPC UA, and ROS 2.
-  a2a["A2A"] --> lab["A2aLabService"]
-  mcp["MCP"] --> lab
-  sila["SiLA 2"] --> lab
-  lab --> aas["AAS"]
-  lab --> opc["OPC UA"]
-  lab --> ros["ROS 2"]
+  accDescr: A2A, MCP, and SiLA 2 are interfaces to A2aLabService. A2aLabService uses AAS, OPC UA, and ROS 2 as providers.
+  subgraph interfaces [Interfaces]
+    a2a["A2A"]
+    mcp["MCP"]
+    sila["SiLA 2"]
+  end
+  lab["A2aLabService"]
+  subgraph providers [Providers]
+    aas["AAS"]
+    opc["OPC UA"]
+    ros["ROS 2"]
+  end
+  a2a --> lab
+  mcp --> lab
+  sila --> lab
+  lab --> aas
+  lab --> opc
+  lab --> ros
 ```
 
-In the preceding diagram, Agent2Agent (A2A), Model Context Protocol (MCP), and Standardization in Lab Automation (SiLA) 2 call `A2aLabService`. `A2aLabService` uses the Asset Administration Shell (AAS), Open Platform Communications Unified Architecture (OPC UA), and Robot Operating System 2 (ROS 2).
-
-- [A2A](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/A2A) and [MCP](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/MCP) are how agents call the lab.
-- [SiLA 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/SiLA-2) serves that same lab to SiLA clients.
-- [Asset Administration Shell](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/AAS) supplies the equipment catalog.
-- [OPC UA](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/OPC-UA) reads equipment history.
-- [ROS 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/ROS-2) exposes actions as lab tasks.
-
-## Operations
-
-`A2aLabService` runs these operations:
-
-1. `list_log_sources` lists log sources.
-2. `query_logs` reads records for one source.
-3. `list_metrics` lists metrics.
-4. `query_metric` reads samples for one metric.
-5. `list_tasks` lists tasks.
-6. `start_task` starts a task.
-7. `get_task_status` reads one run.
-
-Time ranges are half-open Coordinated Universal Time (UTC) intervals, `[start, end)`.
+In the preceding diagram, Agent2Agent (A2A), Model Context Protocol (MCP), and Standardization in Lab Automation (SiLA) 2 are interfaces. They call `A2aLabService`. The Asset Administration Shell (AAS), Open Platform Communications Unified Architecture (OPC UA), and Robot Operating System 2 (ROS 2) are providers. `A2aLabService` uses those providers.
 
 ## Related pages
 
 Read these pages:
 
+- [Interfaces and providers](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Interfaces-and-providers)
+- [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives)
+- [Implementations](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Implementations)
 - [Run the memory lab](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Run-the-memory-lab)
 - [Serve A2A and MCP](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Serve-A2A-and-MCP)
 - [Expose ROS 2 actions as tasks](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Expose-ROS-2-actions-as-tasks)
-- [Implementations](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Implementations)
 - [README](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/README.md)
