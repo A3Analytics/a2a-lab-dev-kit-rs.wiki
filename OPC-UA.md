@@ -2,27 +2,74 @@
 
 ## Role in this dev kit
 
-OPC UA is an outbound history client, not an agent-facing protocol. Catalog bindings may point a lab token at an `Endpoint::OpcUa` node. `IndustrialLogs`, `IndustrialMetrics`, and `IndustrialTasks` read history only through `LiveSource`. `OpcUaClient` is not a `LiveSource`.
+Open Platform Communications Unified Architecture (OPC UA) is an outbound history client. Industrial providers read history only through `LiveSource`. `ScriptedLive` is the `LiveSource` in this crate. `OpcUaClient::read_history` is a separate helper and is not a `LiveSource`.
 
-Catalog bindings feed `LiveSource`. `ScriptedLive` is the implementation in this crate. `OpcUaClient::read_history` is a separate helper and is not wired into that path.
+Catalog bindings point a lab token at an `Endpoint::OpcUa` node. The industrial providers pass that endpoint to `LiveSource`. The helper reads one node on its own.
 
-![OPC UA](https://mermaid.ink/svg/Zmxvd2NoYXJ0IFRECiAgYmluZGluZ1siQmluZGluZyByb2xlIG1ldHJpYyBvciBsb2dfc291cmNlIl0gLS0%2BIGluZHVzdHJpYWxbIkluZHVzdHJpYWxNZXRyaWNzIG9yIEluZHVzdHJpYWxMb2dzIl0KICBpbmR1c3RyaWFsIC0tPiBsaXZlWyJMaXZlU291cmNlLnF1ZXJ5X21ldHJpY3Mgb3IgcXVlcnlfbG9ncyJdCiAgbGl2ZSAtLT4gc2NyaXB0ZWRbIlNjcmlwdGVkTGl2ZSJdCiAgZW5kcG9pbnRbIkVuZHBvaW50IE9wY1VhIl0gLS0%2BIHJlYWRlclsiT3BjVWFDbGllbnQucmVhZF9oaXN0b3J5Il0KICByZWFkZXIgLS0%2BIHBvaW50c1siTWV0cmljUG9pbnRzIGluc2lkZSB0aGUgaGFsZi1vcGVuIHJhbmdlIl0K)
+Industrial history and `OpcUaClient::read_history` follow different paths:
+
+```mermaid
+flowchart TD
+  accTitle: Live source and history helper
+  accDescr: A catalog binding reaches IndustrialLogs and IndustrialMetrics. Those providers call LiveSource, and ScriptedLive implements it. An endpoint reaches OpcUaClient read_history on a separate path and returns metric points.
+  binding["Catalog binding"] --> providers["IndustrialLogs and IndustrialMetrics"]
+  providers --> live["LiveSource"]
+  live --> scripted["ScriptedLive"]
+  endpoint["Endpoint::OpcUa"] -.-> helper["OpcUaClient::read_history"]
+  helper --> points["Metric points in the half-open range"]
+```
+
+A catalog binding reaches `IndustrialLogs` and `IndustrialMetrics`. Those providers call `LiveSource`. `ScriptedLive` implements `LiveSource`. An `Endpoint::OpcUa` value reaches `OpcUaClient::read_history` on a separate path. That helper returns metric points inside the half-open range.
 
 ## What this crate implements
 
-The `opcua` feature is on by default and compiles `a2a_lab_dev_kit::opcua` against `async-opcua-client` 0.19. The public surface is `OpcUaClient`, `OpcUaClient::read_history`, `namespace_index`, and `filter_half_open`.
+The `opcua` feature is on by default. It compiles `a2a_lab_dev_kit::opcua` against `async-opcua-client` 0.19.0.
 
-`OpcUaClient::new` stores a PKI directory, username, and password. `read_history` requires an OPC UA endpoint. It rejects a `security_policy` that contains `None`. The session disables automatic server trust (`trust_server_certs(false)`), enables certificate verification (`verify_server_certs(true)`), does not create a sample key pair, and authenticates with a username token. The namespace index comes from the server namespace array for `namespace_uri`. The node id is `ns={index};{node_id}`.
+`OpcUaClient::new` stores a PKI directory, a username, and a password. `read_history` takes an `Endpoint::OpcUa` value. It rejects a `security_policy` that contains `None`.
 
-The history read is raw data (`is_read_modified` false), with source timestamps, no bounds, and no value cap. Missing history support (`BadHistoryOperationUnsupported`) is `unavailable`. Each value must be a double with a source timestamp. `filter_half_open` drops samples that are not inside the lab range `[start, end)`. `namespace_index` returns the index of a URI in a namespace list, or `not_found`.
+The session uses these settings:
+
+- Automatic server trust is off (`trust_server_certs(false)`).
+- Certificate verification is on (`verify_server_certs(true)`).
+- Sample key pair creation is off (`create_sample_keypair(false)`).
+- Authentication uses a username token.
+
+The namespace index comes from the server namespace array for `namespace_uri`. The node id is `ns={index};{node_id}`.
+
+The history read uses these settings:
+
+- Raw data (`is_read_modified` is false)
+- Source timestamps
+- No bounds (`return_bounds` is false)
+- No value cap (`num_values_per_node` is 0)
+
+`BadHistoryOperationUnsupported` is `unavailable`. A history value without a source timestamp or a value is skipped. A value that is not a double is `invalid`. `filter_half_open` drops samples outside the lab range `[start, end)`. `namespace_index` returns the index of a URI in a namespace list, or `not_found`.
 
 ## Entry points
 
-With the `opcua` feature, use `opcua::OpcUaClient::read_history`, `opcua::namespace_index`, and `opcua::filter_half_open`. These items are not re-exported at the crate root. `Endpoint::OpcUa` is re-exported and carries `url`, `security_policy`, `security_mode`, `identity`, `node_id`, `namespace_uri`, and `browse_path`.
+With the `opcua` feature:
+
+- `opcua::OpcUaClient::read_history`
+- `opcua::namespace_index`
+- `opcua::filter_half_open`
+
+These helpers stay in the `opcua` module. `Endpoint::OpcUa` is re-exported and carries these fields:
+
+- `url`
+- `security_policy`
+- `security_mode`
+- `identity`
+- `node_id`
+- `namespace_uri`
+- `browse_path`
+
+## Future work
+
+Live OPC UA readings through `LiveSource`.
 
 ## Related
 
 - [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
 - [Asset Administration Shell](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/AAS)
-- [SiLA 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/SiLA-2)
-- [Industrial equipment connectors](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/backlog/docs/technical/industrial/doc-3%20-%20Industrial-equipment-connectors.md)
+- [Standardization in Lab Automation (SiLA) 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/SiLA-2)
+- [Run a scripted industrial lab](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Run-a-scripted-industrial-lab)

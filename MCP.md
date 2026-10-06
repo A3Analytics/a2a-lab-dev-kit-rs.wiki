@@ -1,30 +1,77 @@
 # MCP
 
-## Role in this dev kit
+This crate serves Model Context Protocol (MCP) tools for one lab.
 
-MCP is the other agent-facing protocol. `McpServer` registers the seven lab operations as tools on `LabApi`. `A2aServer` in the default serve path calls those tools through `McpLab` at `http://127.0.0.1:31001/mcp`. Tests and the TCK can still inject `LabService` into `A2aServer::new`.
+## Role
 
-Both transports hit the same seven tools. Each tool calls `LabService.execute` and returns the unwrapped page or `TaskRun`.
+`McpServer` registers tools on `LabApi`.
 
-![MCP](https://mermaid.ink/svg/Zmxvd2NoYXJ0IExSCiAgYTJhWyJBMmFTZXJ2ZXIiXSAtLT4gbWNwTGFiWyJNY3BMYWIiXQogIG1jcExhYiAtLT4gaHR0cFsic2VydmVfaHR0cCBhdCBtY3AiXQogIGNsaWVudFsiTUNQIGNsaWVudCJdIC0tPiBzdGRpb1sic2VydmVfc3RkaW8gSlNPTi1SUEMiXQogIGNsaWVudCAtLT4gaHR0cAogIHN0ZGlvIC0tPiB0b29sc1siU2V2ZW4gTWNwU2VydmVyIHRvb2xzIl0KICBodHRwIC0tPiB0b29scwogIHRvb2xzIC0tPiBsYWJbIkxhYlNlcnZpY2UuZXhlY3V0ZSJdCiAgbGFiIC0tPiBib2R5WyJQYWdlIG9yIFRhc2tSdW4iXQo%3D)
+The server name is `a2a-lab`.
 
-## What this crate implements
+The instructions are `Lab logs, metrics, and tasks`.
 
-`src/mcp` builds the server with `rmcp` 3.5. `get_info` advertises protocol version `2026-07-28` (`ProtocolVersion::V_2026_07_28`), server name `a2a-lab`, instructions `Lab logs, metrics, and tasks`, and the tools capability.
+The tools are `list_log_sources`, `query_logs`, `list_metrics`, `query_metric`, `list_tasks`, `start_task`, and `get_task_status`.
 
-The tools are `list_log_sources`, `query_logs`, `list_metrics`, `query_metric`, `list_tasks`, `start_task`, and `get_task_status`. Each tool takes the same request type `LabService` accepts and returns the matching page or `TaskRun`.
+What each tool does is on the [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home).
 
-`serve_stdio` speaks newline-delimited JSON-RPC on standard input and output. `serve_http` mounts Streamable HTTP at `/mcp`. With no listener it binds `127.0.0.1:31001`. Accepted `Host` values are `localhost`, `127.0.0.1`, `::1`, and `host.docker.internal`.
+`McpLab::connect` implements `LabApi` over Streamable HTTP.
 
-`invalid`, `protocol`, and `not_found` become MCP invalid-params errors. `unavailable` and `transport` become internal errors. `start_task` waits until the run is terminal unless `wait` is false. `timeout_seconds` defaults to 60. `get_task_status` is a separate call.
+Agent2Agent (A2A) uses that client to call the same tools.
 
-## Entry points
+## Transports
 
-`McpServer` is re-exported from the crate root. Construct it with `McpServer::new` and serve with `serve_stdio` or `serve_http`. `McpLab::connect` / `McpLab::connect_default` implement `LabApi` over Streamable HTTP so `A2aServer` can call the same tools. Error payloads include the `A2aLabError` `code` so A2A keeps `invalid` / `not_found` / `unavailable`.
+`McpServer` uses `rmcp` and protocol version `2026-07-28`.
+
+`serve_stdio` uses standard input and output.
+
+Those frames are newline-delimited JSON-RPC.
+
+`serve_http` mounts `/mcp`.
+
+With no listener, `serve_http` binds `127.0.0.1:31001`.
+
+Both transports reach the same tools:
+
+```mermaid
+flowchart LR
+  accTitle: MCP transports and the lab service
+  accDescr: Standard input and output reach the MCP tools. Streamable HTTP reaches the same tools. The tools call LabService.
+  stdio["Standard input and output"] --> tools["MCP tools"]
+  http["Streamable HTTP"] --> tools
+  tools --> service["LabService"]
+```
+
+In the preceding diagram, standard input and output reach the MCP tools.
+
+Streamable HTTP reaches those same tools.
+
+The MCP tools call `LabService`.
+
+## Host allowlist
+
+`serve_http` accepts these `Host` values:
+
+- `localhost`
+- `127.0.0.1`
+- `::1`
+- `host.docker.internal`
+
+## Errors
+
+`invalid`, `protocol`, and `not_found` become MCP invalid-params errors.
+
+`unavailable` and `transport` become internal errors.
+
+Each error includes the `A2aLabError` code.
+
+## Wait
+
+`start_task` waits until the run is terminal unless `wait` is false.
+
+`timeout_seconds` defaults to 60.
 
 ## Related
 
-- [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
 - [A2A](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/A2A)
-- [Lab dev kit architecture](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/backlog/docs/technical/architecture/doc-1%20-%20Lab-dev-kit-architecture.md)
-- [A2A and MCP protocols](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/backlog/docs/technical/protocol/doc-2%20-%20A2A-and-MCP-protocols.md)
+- [Serve A2A and MCP](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Serve-A2A-and-MCP)
+- [a2a_and_mcp.rs](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/examples/a2a_and_mcp.rs)
