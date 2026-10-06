@@ -71,5 +71,4 @@ These helpers stay in the `opcua` module. `Endpoint::OpcUa` is re-exported and c
 ## Related
 
 - [A2A-LAB devkit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
-- [Asset Administration Shell](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/AAS)
-- [Standardization in Lab Automation (SiLA) 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/SiLA-2)
+- [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives)

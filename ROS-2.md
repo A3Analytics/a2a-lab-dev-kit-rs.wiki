@@ -2,7 +2,7 @@
 
 ## Role in A2A-LAB devkit
 
-Robot Operating System 2 (ROS 2) fulfills the task primitive. `Ros2Tasks` turns advertised actions into tasks for `A2aLabService`. Logs and metrics stay with the other providers.
+Robot Operating System 2 (ROS 2) fulfills the task primitive. `Ros2Tasks` turns advertised actions into tasks for `A2aLabService`.
 
 The following diagram shows that mapping:
 
@@ -56,6 +56,5 @@ Pass `Ros2Tasks` to `A2aLabService::new` as the task provider. `Ros2Tasks::graph
 ## Related
 
 - [A2A-LAB devkit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
-- [A2A](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/A2A)
-- [MCP](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/MCP)
+- [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives)
 - [Expose ROS 2 actions as tasks](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Expose-ROS-2-actions-as-tasks)

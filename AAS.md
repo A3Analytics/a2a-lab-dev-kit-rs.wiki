@@ -49,12 +49,7 @@ The catalog read follows these rules:
 - `list_bindings` pages every binding.
 - `get_asset` looks up the cached shell id.
 
-Binding elements describe an Open Platform Communications Unified Architecture (OPC UA) endpoint. Each element supplies:
-
-- `labId`
-- `role` of `log_source`, `metric`, or `task`
-- `protocol` `opc_ua`
-- the fields `Endpoint::OpcUa` requires
+Each binding element supplies `labId`, a `role` of `log_source`, `metric`, or `task`, and the equipment endpoint.
 
 The binding semantic id is an IRI from the element, or the binding semantic id when the element has none.
 
@@ -78,5 +73,4 @@ With the `aas` feature:
 ## Related
 
 - [A2A-LAB devkit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
-- [OPC UA](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/OPC-UA)
-- [Standardization in Lab Automation (SiLA) 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/SiLA-2)
+- [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives)

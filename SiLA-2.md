@@ -2,22 +2,19 @@
 
 ## Role in A2A-LAB devkit
 
-Standardization in Lab Automation (SiLA) 2 is an inbound Feature Provider. `SilaServer` uses the same `A2aLabApi` as A2A and MCP.
+Standardization in Lab Automation (SiLA) 2 serves the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives) to SiLA clients. `SilaServer` reads `A2aLabApi` and publishes those operations as a Feature Provider.
 
-One `A2aLabApi` reaches the agent protocols and `SilaServer`:
+The following diagram shows that path:
 
 ```mermaid
 flowchart LR
-  accTitle: Shared lab interface
-  accDescr: Equipment adapters feed A2aLabApi. A2aLabApi serves A2A, MCP, and SilaServer. SilaServer serves SiLA clients.
-  adapters["Equipment adapters"] --> lab["A2aLabApi"]
-  lab --> a2a["A2A"]
-  lab --> mcp["MCP"]
-  lab --> sila["SilaServer"]
+  accTitle: SiLA 2 serves the lab primitives
+  accDescr: A2aLabApi feeds SilaServer. SilaServer serves SiLA clients the log, metric, and task operations.
+  lab["A2aLabApi"] --> sila["SilaServer"]
   sila --> clients["SiLA clients"]
 ```
 
-Equipment adapters feed `A2aLabApi`. `A2aLabApi` serves A2A. `A2aLabApi` serves MCP. `A2aLabApi` serves `SilaServer`. `SilaServer` serves SiLA clients.
+In the preceding diagram, `A2aLabApi` feeds `SilaServer`. `SilaServer` serves SiLA clients.
 
 ## What this crate serves
 
@@ -73,10 +70,9 @@ With the `sila2` feature:
 - `sila::SilaIdentity`
 - `sila::SilaCertificate`
 
-These types stay in the `sila` module. The [SiLA server example](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/examples/sila2_server.rs) (`examples/sila2_server.rs`) serves one lab over A2A, MCP, and SiLA.
+These types stay in the `sila` module. The [SiLA server example](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/examples/sila2_server.rs) (`examples/sila2_server.rs`) runs this Feature Provider.
 
 ## Related
 
 - [A2A-LAB devkit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
-- [Asset Administration Shell](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/AAS)
-- [Open Platform Communications Unified Architecture (OPC UA)](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/OPC-UA)
+- [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives)
