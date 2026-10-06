@@ -1,8 +1,10 @@
 # SiLA 2
 
+[Standardization in Lab Automation (SiLA) 2](https://sila-standard.com/) is an open standard for connecting lab instruments and software.
+
 ## Role in A2A-LAB devkit
 
-Standardization in Lab Automation (SiLA) 2 is an interface. A SiLA client calls `SilaServer`. `A2aLabApi` fulfills `SilaServer` with the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives).
+SiLA 2 is an interface. A SiLA client calls `SilaServer`. `A2aLabApi` fulfills `SilaServer` with the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives).
 
 The following diagram shows that path:
 

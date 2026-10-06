@@ -1,6 +1,8 @@
 # A2A
 
-Agent2Agent (A2A) is an interface. `A2aServer` accepts any `A2aLabApi` and serves the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives).
+[Agent2Agent (A2A)](https://a2a-protocol.org/) is an open protocol that lets agents discover each other, delegate tasks, and share results.
+
+A2A is an interface. `A2aServer` accepts any `A2aLabApi` and serves the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives).
 
 ## Role
 

@@ -1,8 +1,10 @@
-# Asset Administration Shell
+# AAS
+
+[AAS](https://industrialdigitaltwin.org/en/) is the open standard for an industrial digital twin. It describes an asset and the data that asset exposes.
 
 ## Role in A2A-LAB devkit
 
-The Asset Administration Shell (AAS) is a provider. It names the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives). `AasClient` reads the bindings. Industrial providers turn each binding into a log source, a metric, or a task.
+AAS is a provider. It names the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives). `AasClient` reads the bindings. Industrial providers turn each binding into a log source, a metric, or a task.
 
 The following diagram shows that mapping:
 

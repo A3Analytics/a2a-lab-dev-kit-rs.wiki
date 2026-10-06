@@ -1,8 +1,10 @@
 # OPC UA
 
+[Open Platform Communications Unified Architecture (OPC UA)](https://opcfoundation.org/) is an open industrial standard for exchanging equipment data.
+
 ## Role in A2A-LAB devkit
 
-Open Platform Communications Unified Architecture (OPC UA) is a provider. It supplies values for the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives). A catalog binding names the OPC UA node. `LiveSource` reads that node.
+OPC UA is a provider. It supplies values for the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives). A catalog binding names the OPC UA node. `LiveSource` reads that node.
 
 The following diagram shows that mapping:
 

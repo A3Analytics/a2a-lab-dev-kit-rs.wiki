@@ -29,7 +29,7 @@ These interfaces are supported:
 
 These providers are supported:
 
-- [Asset Administration Shell](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/AAS)
+- [AAS](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/AAS)
 - [OPC UA](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/OPC-UA)
 - [ROS 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/ROS-2)
 
