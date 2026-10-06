@@ -32,12 +32,7 @@ These providers are supported:
 - [AAS](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/AAS)
 - [OPC UA](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/OPC-UA)
 - [ROS 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/ROS-2)
-
-## Custom providers
-
-A machine without a supported standard uses a custom provider. Implement `LogProvider`, `MetricProvider`, `TaskProvider`, or a combination of those traits. Pass the implementations to `A2aLabService`. A service can mix built-in providers and custom providers.
-
-The [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives) define that contract. [Implementations](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Implementations) lists the built-in providers.
+- [Custom](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Custom)
 
 ## Related
 
