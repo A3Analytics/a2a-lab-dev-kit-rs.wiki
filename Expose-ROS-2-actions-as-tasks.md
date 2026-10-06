@@ -26,6 +26,6 @@ The ROS 2 reference defines task ids and goal status.
 
 ## Related
 
-- [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
+- [A2A-LAB devkit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
 - [ROS 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/ROS-2)
 - [ROS 2 task example](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/examples/ros2_tasks.rs)

@@ -42,6 +42,6 @@ mcp list_log_sources: app
 
 ## Related
 
-- [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
+- [A2A-LAB devkit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
 - [A2A](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/A2A)
 - [MCP](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/MCP)

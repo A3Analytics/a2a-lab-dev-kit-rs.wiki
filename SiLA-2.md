@@ -1,6 +1,6 @@
 # SiLA 2
 
-## Role in this dev kit
+## Role in A2A-LAB devkit
 
 Standardization in Lab Automation (SiLA) 2 is an inbound Feature Provider. `SilaServer` uses the same `LabApi` as A2A and MCP.
 
@@ -77,6 +77,6 @@ These types stay in the `sila` module. The [SiLA server example](https://github.
 
 ## Related
 
-- [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
+- [A2A-LAB devkit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
 - [Asset Administration Shell](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/AAS)
 - [Open Platform Communications Unified Architecture (OPC UA)](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/OPC-UA)

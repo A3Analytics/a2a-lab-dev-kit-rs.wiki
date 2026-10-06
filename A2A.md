@@ -131,7 +131,7 @@ In-process coverage is `tests/a2a_compliance.rs` and `tests/a2a_authentication.r
 
 ## Related
 
-- [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
+- [A2A-LAB devkit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
 - [MCP](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/MCP)
 - [Serve A2A and MCP](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Serve-A2A-and-MCP)
 - [a2a_and_mcp.rs](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/examples/a2a_and_mcp.rs)

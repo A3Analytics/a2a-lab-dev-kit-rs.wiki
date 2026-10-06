@@ -54,7 +54,7 @@ Task `build` reports run `run-1` in state `Completed`.
 
 ## Related pages
 
-Read the crate overview and the repository README:
+Read the A2A-LAB devkit overview and the repository README:
 
-- [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
+- [A2A-LAB devkit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
 - [README](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/README.md)

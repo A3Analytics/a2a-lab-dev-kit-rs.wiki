@@ -1,6 +1,6 @@
 # ROS 2
 
-## Role in this dev kit
+## Role in A2A-LAB devkit
 
 `Ros2Tasks` exposes Robot Operating System 2 (ROS 2) actions as lab tasks. `Ros2Tasks` implements `TaskProvider`. It does not implement `LogProvider` or `MetricProvider`, and it is not an A2A or MCP adapter.
 
@@ -56,7 +56,7 @@ A ROS 2 graph backed by DDS or RCL.
 
 ## Related
 
-- [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
+- [A2A-LAB devkit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
 - [A2A](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/A2A)
 - [MCP](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/MCP)
 - [Expose ROS 2 actions as tasks](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Expose-ROS-2-actions-as-tasks)

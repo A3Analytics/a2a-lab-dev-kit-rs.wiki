@@ -1,6 +1,6 @@
 # OPC UA
 
-## Role in this dev kit
+## Role in A2A-LAB devkit
 
 Open Platform Communications Unified Architecture (OPC UA) is an outbound history client. Industrial providers read history only through `LiveSource`. `ScriptedLive` is the `LiveSource` in this crate. `OpcUaClient::read_history` is a separate helper and is not a `LiveSource`.
 
@@ -69,7 +69,7 @@ Live OPC UA readings through `LiveSource`.
 
 ## Related
 
-- [Lab dev kit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
+- [A2A-LAB devkit overview](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Home)
 - [Asset Administration Shell](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/AAS)
 - [Standardization in Lab Automation (SiLA) 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/SiLA-2)
 - [Run a scripted industrial lab](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Run-a-scripted-industrial-lab)
