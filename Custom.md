@@ -22,6 +22,44 @@ In the preceding diagram, `A2aLabService` uses a custom provider. The custom pro
 
 The [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives) define that contract. [Implement a custom provider](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Implement-a-custom-provider) shows how to write one. [Implementations](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Implementations) lists the built-in providers.
 
+## Example
+
+`A2aLabService` uses `OvenLogs` for logs, `MemoryMetrics` for metrics, and `MemoryTasks` for tasks.
+
+```mermaid
+flowchart LR
+  accTitle: A2aLabService uses OvenLogs and memory providers
+  accDescr: A2aLabService uses OvenLogs for logs, MemoryMetrics for metrics, and MemoryTasks for tasks.
+  service["A2aLabService"] -->|logs| oven["OvenLogs"]
+  service -->|metrics| metrics["MemoryMetrics"]
+  service -->|tasks| taskProvider["MemoryTasks"]
+```
+
+In the preceding diagram, `A2aLabService` uses `OvenLogs` for logs, `MemoryMetrics` for metrics, and `MemoryTasks` for tasks.
+
+```rust
+let service = A2aLabService::new(OvenLogs::new()?, MemoryMetrics::new(), MemoryTasks::new());
+let outcome = service
+    .execute(A2aLabCommand::ListLogSources(ListLogSourcesRequest {
+        page: PageRequest::new(None, 100)?,
+    }))
+    .await?;
+```
+
+Run this command from the repository root:
+
+```bash
+mise exec -- cargo run --example custom_provider
+```
+
+The example prints:
+
+```text
+log source: oven
+```
+
+The full source is [custom_provider.rs](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/examples/custom_provider.rs). [Implement a custom provider](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Implement-a-custom-provider) walks through the same program.
+
 ## Related
 
 - [Implement a custom provider](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Implement-a-custom-provider)

@@ -1,6 +1,6 @@
 # Run the memory lab
 
-Run the [memory lab example](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/examples/memory_lab.rs) to print in-memory logs, metrics, and tasks.
+Run the [logs, metrics, and tasks example](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/examples/logs_metrics_tasks.rs) to print logs, metrics, and tasks.
 
 The example uses `MemoryLogs`, `MemoryMetrics`, and `MemoryTasks`.
 
@@ -14,10 +14,10 @@ Run these commands from the repository root.
    mise install
    ```
 
-2. Run the memory lab example:
+2. Run the logs, metrics, and tasks example:
 
    ```bash
-   mise exec -- cargo run --example memory_lab
+   mise exec -- cargo run --example logs_metrics_tasks
    ```
 
 ## Read the output
