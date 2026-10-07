@@ -73,6 +73,23 @@ The example prints this text:
 log source: oven
 ```
 
+## Use the SiLA provider
+
+A remote SiLA 2 server does not need a new trait implementation. `SilaProvider::connect` reads `SilaProviderConfig` and returns one value that implements `LogProvider`, `MetricProvider`, and `TaskProvider`.
+
+```rust
+let provider = SilaProvider::connect(config).await?;
+let service = A2aLabService::new(provider.clone(), provider.clone(), provider);
+```
+
+[SiLA 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/SiLA-2) defines the endpoint, certificate, and binding configuration. The [SiLA provider example](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/examples/sila_provider.rs) (`examples/sila_provider.rs`) prints `log record: ready`.
+
+Run this command from the repository root:
+
+```bash
+mise exec -- cargo run --example sila_provider
+```
+
 ## Related
 
 - [Custom](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Custom)

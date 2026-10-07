@@ -32,6 +32,7 @@ These providers are supported:
 - [AAS](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/AAS)
 - [OPC UA](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/OPC-UA)
 - [ROS 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/ROS-2)
+- [SiLA 2](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/SiLA-2)
 - [Custom](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Custom)
 
 ## Related
