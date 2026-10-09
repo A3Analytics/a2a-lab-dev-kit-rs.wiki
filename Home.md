@@ -2,7 +2,7 @@
 
 A2A-LAB devkit routes client calls to lab logs, metrics, tasks, and images. Those values are the [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives). Agent2Agent (A2A) and Model Context Protocol (MCP) expose all twelve operations. Standardization in Lab Automation (SiLA) 2 serves logs, metrics, tasks, and named-source images. The crate name is `a2a-lab-dev-kit`.
 
-The versioned [A2A-LAB compliance profile](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/A2A-LAB-compliance-profile) checks deterministic lab behavior over A2A and MCP. It is separate from the official A2A protocol Technology Compatibility Kit (TCK) and does not establish certification.
+The standalone [A2A-LAB TCK](https://github.com/A3Analytics/a2a-lab-tck/tree/1fd47d5c73e6fa3f7bd6505d75e43ee68cae33fd) checks deterministic lab behavior over A2A and MCP. It is separate from the upstream A2A protocol TCK and does not establish certification.
 
 ## Interfaces and providers
 
@@ -42,6 +42,5 @@ Read these pages:
 - [Serve A2A and MCP](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Serve-A2A-and-MCP)
 - [Expose ROS 2 actions as tasks](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Expose-ROS-2-actions-as-tasks)
 - [Implement a custom provider](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Implement-a-custom-provider)
-- [Adopt A2A-LAB compliance](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Adopt-A2A-LAB-compliance)
-- [A2A-LAB compliance profile](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/A2A-LAB-compliance-profile)
+- [A2A-LAB TCK](https://github.com/A3Analytics/a2a-lab-tck/tree/1fd47d5c73e6fa3f7bd6505d75e43ee68cae33fd)
 - [README](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/README.md)
