@@ -2,7 +2,7 @@
 
 Run the [logs, metrics, and tasks example](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/blob/main/examples/logs_metrics_tasks.rs) to print logs, metrics, and tasks.
 
-The example uses `MemoryLogs`, `MemoryMetrics`, and `MemoryTasks`.
+The example uses `MemoryLogs`, `MemoryMetrics`, and `MemoryTasks`. It intentionally demonstrates those three providers. [Serve A2A and MCP](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Serve-A2A-and-MCP) uses `MemoryImages`.
 
 ## Run the example
 

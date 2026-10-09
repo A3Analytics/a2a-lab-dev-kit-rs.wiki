@@ -1,26 +1,28 @@
 # Custom
 
-A custom provider supplies lab logs, metrics, or tasks for equipment that uses its own interface.
+A custom provider supplies lab logs, metrics, tasks, or images for equipment that uses its own interface.
 
 ## Role in A2A-LAB devkit
 
-Custom is a provider. Implement `LogProvider`, `MetricProvider`, `TaskProvider`, or a combination of those traits. Pass the implementations to `A2aLabService`. A service can mix built-in providers and a custom provider.
+Custom is a provider. Implement `LogProvider`, `MetricProvider`, `TaskProvider`, `ImageProvider`, or a combination of those traits. Pass the log, metric, and task implementations to `A2aLabService::new`. Pass an image implementation to `with_images`. A service can mix built-in providers and a custom provider.
 
 The following diagram shows that contract:
 
 ```mermaid
 flowchart LR
   accTitle: A custom provider fulfills primitives
-  accDescr: A2aLabService uses a custom provider. The custom provider implements LogProvider, MetricProvider, or TaskProvider.
+  accDescr: A2aLabService uses a custom provider. The custom provider implements LogProvider, MetricProvider, TaskProvider, or ImageProvider. with_images accepts ImageProvider.
   lab["A2aLabService"] --> custom["Custom provider"]
   custom --> logs["LogProvider"]
   custom --> metrics["MetricProvider"]
   custom --> tasks["TaskProvider"]
+  custom --> images["ImageProvider"]
+  images --> attached["A2aLabService::with_images"]
 ```
 
-In the preceding diagram, `A2aLabService` uses a custom provider. The custom provider implements `LogProvider`, `MetricProvider`, or `TaskProvider`.
+In the preceding diagram, `A2aLabService` uses a custom provider. The custom provider implements `LogProvider`, `MetricProvider`, `TaskProvider`, or `ImageProvider`. `A2aLabService::with_images` accepts `ImageProvider`.
 
-The [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives) define that contract. [Implement a custom provider](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Implement-a-custom-provider) shows how to write one. [Implementations](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Implementations) lists the built-in providers.
+The [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives) define that contract. [Implement a custom provider](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Implement-a-custom-provider) shows how to write one, including `ImageProvider`. [Implementations](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Implementations) lists the built-in providers.
 
 ## Example
 
