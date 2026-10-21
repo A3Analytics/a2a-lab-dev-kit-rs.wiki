@@ -100,20 +100,18 @@ The page is a same-origin A2A HTTP+JSON client. It calls the listener that serve
 
 It loads `GET /.well-known/agent-card.json`, then uses the HTTP+JSON routes on [A2A](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/A2A).
 
-The page browses the four [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives): logs, metrics, tasks, and images. Primary navigation is Agent, Logs, Metrics, Tasks, Images, and Chat. The A3 Analytics logo and the A2A Lab name sit at the top of that navigation. Agent is the default. Older hashes still open the matching page: `#overview` opens Agent, `#inventory`, `#inventory/logs`, and `#workbench` open Logs, `#inventory/metrics` opens Metrics, `#inventory/tasks` opens Tasks, and `#inventory/images` opens Images.
+The page browses the four [A2A-LAB primitives](https://github.com/A3Analytics/a2a-lab-dev-kit-rs/wiki/Primitives): logs, metrics, tasks, and images. Primary navigation is Chat, Logs, Metrics, Tasks, and Images. The A3 Analytics logo and the A2A Lab name sit at the top of that navigation. Logs is the default. Older hashes still open the matching page: `#overview`, `#agent`, `#inventory`, `#inventory/logs`, and `#workbench` open Logs, `#inventory/metrics` opens Metrics, `#inventory/tasks` opens Tasks, and `#inventory/images` opens Images.
 
 Each primitive page lists that primitive and runs its commands:
 
 - Logs runs `list_log_sources` and `query_logs`. The page is a list: a filter sidebar toggles sources, searches messages, limits the UTC date range, and narrows severity, and the other column shows those records as cards, each with its source. The source catalog and the command runner stay off that page.
 - Metrics runs `list_metrics` and `query_metric`. The page is a list: the sidebar lists each metric so one click switches the series, a start and end limit the UTC time range, and the other column draws those samples as an SVG line chart inside a card. The card shows the metric title, a one-line description, and a control that downloads those samples as CSV. The value axis includes the metric unit. The time axis uses compact UTC clock labels. Hovering a point shows that sample's time, value, and unit, and the chart resizes with the page. A visually hidden list keeps the same readings for assistive technology. The catalog and the command runner stay off that page. The package does not include a canvas chart runtime.
 - Tasks runs `list_tasks`, `start_task`, and `get_task_status`. The page is a list: the sidebar is a single-select of definitions, and the other column shows that task's name and description, a generated input form, and a closed Details disclosure for identifiers and schemas. Supported schema fields become labeled controls. An unsupported construct becomes a labeled JSON fallback. A missing schema needs no input. Start sends `start_task` with `wait` set to false and then polls `get_task_status` until the run is completed, failed, or canceled. Run cards stay in page memory for that load. The catalog and the command runner stay off that page. The page does not cancel runs and does not call protocol `GET /tasks`.
-- Images runs `list_image_sources`, `list_images`, `search_images`, and `get_image`. The page is a list: the sidebar toggles one source or all sources, searches, and limits the UTC time range, and the other column shows matching frames as cards with thumbnails. Choosing a card opens that image alone. Escape or the backdrop closes it. The catalog and the command runner stay off that page.
+- Images runs `list_image_sources`, `list_images`, `search_images`, `get_image`, and `get_current_image`. A toolbar above the image list chooses a source and captures its current image. After a successful capture, the page opens that image in the preview. The sidebar independently toggles one source or all sources, searches, and limits the UTC time range, while the other column shows matching frames as cards with thumbnails. Choosing a card opens that image alone. A picture smaller than 200 by 200 pixels is drawn scaled up so its longer side is 200 pixels. The image size sits at the bottom left of the preview. Escape or the backdrop closes it. The catalog and the command runner stay off that page.
 
 Choosing a row action stays on that page and fills the matching command. A log source, metric, task, or image source is chosen from a dropdown of the items listed on that page. The filled command stays until Send or until another primitive page replaces it with that page's first command. Command history is page memory, at most 20 entries, and a reload drops it. A continued list keeps the cursor returned by the latest chunk.
 
 Lab commands omit `contextId`, matching `A2aClient::send_request`. Chat sends `contextId` after the server has returned one.
-
-Agent shows identity, interfaces, skills, capabilities, the bearer token, and raw protocol controls. Raw protocol stays inside Advanced.
 
 ## Sessions and server memory
 
@@ -131,7 +129,7 @@ Chat is disabled when the agent card does not advertise `agent-message`. The sta
 
 The page writes two preferences to `localStorage`: `sidebar_state`, whether the desktop rail is open, and `theme`, the appearance choice. It does not write a sidebar cookie. It does not write chat history, command history, or credentials to `localStorage`, `sessionStorage`, or cookies. A conversation exists only in the current page. Reload drops it.
 
-When the card requires HTTP bearer authentication, the token is a password field on Agent. `autocomplete` is off. The field lives for that page load. Reload clears it. The token is sent only in the `Authorization` header. The page refuses a command or chat message whose visible text contains the token.
+When the card requires HTTP bearer authentication, the token is a password field in the page header. `autocomplete` is off. The field lives for that page load. Reload clears it. The token is sent only in the `Authorization` header. The page refuses a command or chat message whose visible text contains the token.
 
 The page can call an agent with no security requirements, or an agent whose requirement is HTTP bearer. It lists and refuses schemes it cannot satisfy:
 
@@ -143,13 +141,13 @@ The page can call an agent with no security requirements, or an agent whose requ
 - one requirement that mixes bearer with any of those schemes
 - a security requirement the card does not describe
 
-The Security section lists each unsupported scheme. The page will not send credentials or call that agent. That refusal stays visible on Agent without opening Advanced, and the same text stays visible on Logs, Metrics, Tasks, Images, and Chat. Chat stays disabled, and the status says chat is unavailable for this agent.
+The page will not send credentials or call an agent whose scheme it cannot satisfy. That refusal stays visible on Logs, Metrics, Tasks, Images, and Chat. Chat stays disabled, and the status says chat is unavailable for this agent.
 
-A rejected bearer token shows Unauthorized on the protocol panel. A token that lacks the required scope shows Forbidden. A chat send that is unauthorized or forbidden reports that failure and leaves the draft available for retry.
+A rejected bearer token shows Unauthorized on the command that was sent. A token that lacks the required scope shows Forbidden. A chat send that is unauthorized or forbidden reports that failure and leaves the draft available for retry.
 
 ## Rendering, previews, and browsers
 
-Agent-provided strings are written as text. The page does not insert agent content as HTML. Chat, primitive lists, protocol output, and command results are plain text. Displayed text redacts a bearer token that appears in a response.
+Agent-provided strings are written as text. The page does not insert agent content as HTML. Chat, primitive lists, and command results are plain text. Displayed text redacts a bearer token that appears in a response.
 
 Image preview is separate from the server limit. `ImageTransportConfig` defaults to 64 MiB of decoded bytes. The browser previews `image/png`, `image/jpeg`, `image/gif`, and `image/webp` only when the decoded payload is at most 262144 bytes. A larger payload, or any other media type, including SVG, stays a text summary. A preview that is allowed uses a `data:` URL.
 
